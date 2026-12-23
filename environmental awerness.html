@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Green Pakistan | Environmental Awareness</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --green:#267747;
+    --dark:#174c2c;
+    --light:#eaf5ec;
+    --text:#25352b;
+    --muted:#68766c;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f8faf7;
+    color:var(--text);
+    line-height:1.6;
+}
+
+a{text-decoration:none;color:inherit;}
+
+.container{
+    width:92%;
+    max-width:1150px;
+    margin:auto;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 12px #0001;
+}
+
+.nav-inner{
+    min-height:75px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    width:92%;
+    max-width:1150px;
+    margin:auto;
+}
+
+.brand{
+    font-size:22px;
+    font-weight:bold;
+    color:var(--dark);
+}
+
+.brand span{color:var(--green);}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+}
+
+.nav-links a{
+    color:#425348;
+    font-size:14px;
+    font-weight:bold;
+    padding:9px;
+    border-radius:7px;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    background:var(--light);
+    color:var(--green);
+}
+
+.menu{
+    display:none;
+    background:var(--light);
+    border:0;
+    padding:8px 12px;
+    font-size:23px;
+    cursor:pointer;
+}
+
+.announcement{
+    background:var(--dark);
+    color:white;
+    text-align:center;
+    padding:10px;
+    font-size:13px;
+}
+
+/* HERO SLIDESHOW */
+
+.hero{
+    position:relative;
+    height:480px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    background:#174c2c;
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transition:opacity 1s ease;
+}
+
+.slide.active{opacity:1;}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.slide::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(#10382199,#103821a8);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:750px;
+    padding:20px;
+}
+
+.hero-content span{
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.hero h1{
+    font-size:clamp(35px,5vw,55px);
+    line-height:1.2;
+    margin:15px 0;
+}
+
+.hero p{
+    font-size:16px;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    background:var(--green);
+    color:white;
+    padding:12px 22px;
+    border-radius:7px;
+    font-weight:bold;
+    margin:5px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:var(--dark);
+    transform:translateY(-3px);
+}
+
+.btn.white{
+    background:white;
+    color:var(--dark);
+}
+
+/* SLIDER BUTTONS */
+
+.slider-btn{
+    position:absolute;
+    z-index:3;
+    top:50%;
+    transform:translateY(-50%);
+    background:#ffffffbb;
+    color:var(--dark);
+    border:0;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.prev{left:20px;}
+.next{right:20px;}
+
+/* SECTIONS */
+
+.section{
+    padding:65px 0;
+}
+
+.section-head{
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 38px;
+}
+
+.section-head span{
+    color:var(--green);
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:13px;
+}
+
+.section-head h2{
+    color:var(--dark);
+    font-size:32px;
+    margin:10px 0;
+}
+
+.section-head p{color:var(--muted);}
+
+/* IMAGE CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.card{
+    background:white;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 5px 22px #0000000d;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 12px 28px #174c2c20;
+}
+
+.card img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.card:hover img{transform:scale(1.04);}
+
+.card-content{padding:22px;}
+
+.card h3{
+    color:var(--dark);
+    margin-bottom:10px;
+}
+
+.card p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* CHALLENGES */
+
+.importance{background:var(--light);}
+
+.info-box{
+    background:white;
+    padding:32px;
+    border-radius:15px;
+    max-width:900px;
+    margin:auto;
+    box-shadow:0 5px 20px #00000008;
+}
+
+.info-box h3{
+    color:var(--dark);
+    margin-bottom:15px;
+}
+
+.info-box ul{
+    padding-left:22px;
+    color:var(--muted);
+}
+
+.info-box li{margin:12px 0;}
+
+/* AWARENESS IMAGE */
+
+.awareness-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    align-items:center;
+}
+
+.awareness-grid img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 8px 25px #0002;
+}
+
+.awareness-text h2{
+    color:var(--dark);
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.awareness-text p{
+    color:var(--muted);
+    margin-bottom:13px;
+}
+
+/* STATISTICS */
+
+.stats{
+    background:#eaf5ec;
+    padding:45px 0;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    text-align:center;
+}
+
+.stat{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+}
+
+.stat h2{
+    color:var(--green);
+    font-size:32px;
+}
+
+.stat p{color:var(--muted);}
+
+/* ACTION */
+
+.action{
+    background:linear-gradient(#174c2ce8,#174c2ce8),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1400")
+    center/cover;
+    color:white;
+    text-align:center;
+    padding:65px 20px;
+}
+
+.action h2{
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.action p{
+    max-width:650px;
+    margin:auto auto 20px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#103821;
+    color:#d6e8da;
+    text-align:center;
+    padding:30px 15px;
+}
+
+footer strong{color:white;}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin:15px;
+}
+
+.footer-links a:hover{color:#b8f0c7;}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+
+    .menu{display:block;}
+
+    .nav-inner{
+        flex-wrap:wrap;
+        padding:12px 0;
+    }
+
+    .nav-links{
+        display:none;
+        width:100%;
+        flex-direction:column;
+        gap:5px;
+        padding:15px 0;
+    }
+
+    .nav-links.open{display:flex;}
+
+    .nav-links a{display:block;}
+
+    .cards{grid-template-columns:1fr;}
+
+    .awareness-grid{grid-template-columns:1fr;}
+
+    .stats-grid{grid-template-columns:1fr;}
+
+    .hero{height:400px;}
+
+    .hero h1{font-size:36px;}
+
+    .section{padding:45px 0;}
+
+    .section-head h2{font-size:26px;}
+
+    .slider-btn{
+        width:34px;
+        height:34px;
+        font-size:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+<div class="nav-inner">
+
+<a href="index.html" class="brand">
+🌿 Green <span>Pakistan</span>
+</a>
+
+<button class="menu" id="menuBtn"
+aria-label="Open menu"
+aria-expanded="false">☰</button>
+
+<nav class="nav-links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="about (2).html">About</a>
+<a href="program.html">Programs</a>
+<a href="gallery.html">Gallery</a>
+<a href="environmental-awareness.html" class="active">Awareness</a>
+<a href="contact.html">Contact Us</a>
+</nav>
+
+</div>
+</header>
+
+<div class="announcement">
+🌱 Our Planet, Our Responsibility — Let's Make Pakistan Greener!
+</div>
+
+<!-- HERO SLIDESHOW -->
+
+<section class="hero">
+
+<div class="slide active">
+<img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600" alt="Beautiful green forest">
+</div>
+
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600" alt="Green mountains">
+</div>
+
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1600" alt="Green plants">
+</div>
+
+<div class="hero-content">
+<span>🌍 PROTECT OUR PLANET</span>
+
+<h1>Environmental Awareness</h1>
+
+<p>
+Learn about environmental problems, understand their impact,
+and take small steps to create a cleaner and greener Pakistan.
+</p>
+
+<a href="#learn" class="btn white">Learn More 🌿</a>
+<a href="#action" class="btn">Take Action</a>
+</div>
+
+<button class="slider-btn prev" id="prevBtn">❮</button>
+<button class="slider-btn next" id="nextBtn">❯</button>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="section" id="learn">
+
+<div class="container">
+
+<div class="section-head">
+<span>OUR ENVIRONMENT</span>
+<h2>Why Environmental Awareness Matters 🌱</h2>
+<p>
+Environmental awareness helps people understand the importance
+of nature and encourages them to protect our planet.
+</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=800" alt="Forest environment">
+<div class="card-content">
+<h3>🌳 Protect Forests</h3>
+<p>
+Forests provide clean air, shelter for wildlife and help
+maintain the balance of our environment.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?w=800" alt="Clean water">
+<div class="card-content">
+<h3>💧 Save Water</h3>
+<p>
+Water is essential for all living things.
+Save water and help protect rivers and lakes.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="pexels-mario-vasquez-rioja-560959392-16891089.jpg" alt="Recycling">
+<div class="card-content">
+<h3>♻️ Reduce Pollution</h3>
+<p>
+Recycle waste, avoid unnecessary plastic and keep
+our surroundings clean and healthy.
+</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ENVIRONMENTAL CHALLENGES -->
+
+<section class="section importance">
+
+<div class="container">
+
+<div class="section-head">
+<span>BE AWARE</span>
+<h2>Major Environmental Challenges</h2>
+<p>Understand the problems that affect our environment.</p>
+</div>
+
+<div class="info-box">
+
+<h3>🌍 Environmental Problems We Must Address</h3>
+
+<ul>
+<li><b>Climate Change:</b> Rising temperatures affect weather and ecosystems.</li>
+<li><b>Plastic Pollution:</b> Plastic waste harms wildlife and natural habitats.</li>
+<li><b>Water Pollution:</b> Dirty water threatens people, animals and plants.</li>
+<li><b>Loss of Biodiversity:</b> Destruction of habitats puts wildlife at risk.</li>
+<li><b>Deforestation:</b> Loss of forests affects nature and the climate.</li>
+<li><b>Air Pollution:</b> Smoke and harmful gases reduce air quality.</li>
+</ul>
+
+</div>
+</div>
+</section>
+
+<!-- IMAGE AND INFORMATION -->
+
+<section class="section">
+
+<div class="container awareness-grid">
+
+<img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1000"
+alt="Planting trees and protecting nature">
+
+<div class="awareness-text">
+
+<h2>Small Actions, Big Changes 🌱</h2>
+
+<p>
+Everyone can play a role in protecting the environment.
+Small daily habits can make a positive difference.
+</p>
+
+<p>🌿 Plant trees and take care of them.</p>
+<p>♻️ Reuse and recycle materials.</p>
+<p>💧 Save water and electricity.</p>
+<p>🚯 Avoid throwing rubbish in public places.</p>
+<p>🌍 Spread environmental awareness in your community.</p>
+
+<a href="program.html" class="btn">Explore Programs</a>
+
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+<div class="container">
+
+<div class="section-head">
+<span>OUR RESPONSIBILITY</span>
+<h2>Protect Nature Every Day</h2>
+</div>
+
+<div class="stats-grid">
+
+<div class="stat">
+<h2>🌳</h2>
+<p>Plant More Trees</p>
+</div>
+
+<div class="stat">
+<h2>💧</h2>
+<p>Save Every Drop</p>
+</div>
+
+<div class="stat">
+<h2>♻️</h2>
+<p>Recycle and Reuse</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- TAKE ACTION -->
+
+<section class="action" id="action">
+
+<h2>Be a Hero for the Environment 🌳</h2>
+
+<p>
+Our planet needs responsible citizens.
+Start today, inspire others and help make Pakistan
+a cleaner, greener and healthier place.
+</p>
+
+<a href="volunteer.html" class="btn white">Become a Volunteer</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<strong>🌿 Green Pakistan 🇵🇰</strong>
+
+<p>A Greener Tomorrow Starts Today.</p>
+
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="about (2).html">About</a>
+<a href="program.html">Programs</a>
+<a href="contact.html">Contact</a>
+</div>
+
+<p>© 2026 Green Pakistan | Protect Nature, Protect Life 🌍</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",function(){
+
+    navLinks.classList.toggle("open");
+
+    const isOpen = navLinks.classList.contains("open");
+
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded",isOpen);
+
+});
+
+// IMAGE SLIDESHOW
+
+const slides = document.querySelectorAll(".slide");
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+
+let currentSlide = 0;
+
+function showSlide(index){
+
+    slides[currentSlide].classList.remove("active");
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides[currentSlide].classList.add("active");
+}
+
+nextBtn.addEventListener("click",function(){
+    showSlide(currentSlide + 1);
+});
+
+prevBtn.addEventListener("click",function(){
+    showSlide(currentSlide - 1);
+});
+
+// AUTOMATIC SLIDESHOW
+
+setInterval(function(){
+    showSlide(currentSlide + 1);
+},4000);
+
+</script>
+
+</body>
+</html>
