@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Pakistan | Gallery</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #267747;
+    --dark: #174c2c;
+    --light: #eaf5ec;
+    --white: #ffffff;
+    --text: #25352b;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8faf7;
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+.container {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.nav-inner {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--dark);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.brand strong {
+    color: var(--green);
+}
+
+.brand-logo {
+    width: 43px;
+    height: 43px;
+    background: var(--light);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.nav-link {
+    color: #435548;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--light);
+    color: var(--green);
+}
+
+.contact-btn {
+    background: var(--green);
+    color: white !important;
+}
+
+.contact-btn:hover {
+    background: var(--dark);
+}
+
+.nav-toggle {
+    display: none;
+    border: none;
+    background: var(--light);
+    color: var(--dark);
+    width: 42px;
+    height: 42px;
+    font-size: 24px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* MARQUEE */
+
+.marquee {
+    background: linear-gradient(90deg, #174c2c, #267747);
+    color: white;
+    padding: 13px;
+    font-size: 17px;
+    font-weight: bold;
+    border-bottom: 3px solid #b8e9c4;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement {
+    text-align: center;
+    padding: 14px;
+    background: #eaf5ec;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* GALLERY SECTION */
+
+.gallery-section {
+    padding: 75px 0;
+    background: linear-gradient(135deg, #f5faf5, #e5f2e8);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.section-tag {
+    display: inline-block;
+    background: #d6eddd;
+    color: var(--green);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: #68766c;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* GALLERY GRID */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-item {
+    height: 270px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 17px;
+    border: 4px solid white;
+    box-shadow: 0 8px 22px rgba(23,76,44,0.12);
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.gallery-item img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 35px rgba(23,76,44,0.22);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.12);
+}
+
+/* IMAGE CAPTION */
+
+.gallery-item::after {
+    content: "🌿 Green Pakistan";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 18px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 900px;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.1);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+.lightbox-close:hover {
+    color: #8be6a5;
+}
+
+/* FOOTER */
+
+footer {
+    background: linear-gradient(135deg, #103821, #1b6036);
+    color: #d6e8da;
+    padding: 30px 0;
+    text-align: center;
+}
+
+footer p {
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+footer strong {
+    color: white;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 24px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: #8be6a5;
+    transform: translateY(-5px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+
+    .nav-toggle {
+        display: grid;
+        place-items: center;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px 4%;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-link {
+        padding: 13px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+
+    .nav-inner {
+        min-height: 68px;
+    }
+
+    .nav-links {
+        top: 68px;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .brand-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .marquee {
+        font-size: 14px;
+    }
+
+    .gallery-section {
+        padding: 45px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .section-heading p {
+        font-size: 14px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .gallery-item {
+        height: 170px;
+        border-radius: 12px;
+        border-width: 2px;
+    }
+
+    .gallery-item::after {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    footer {
+        padding: 25px 0;
+    }
+}
+
+@media(max-width: 380px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 230px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <a href="index.html" class="brand">
+            <span class="brand-logo">🌿</span>
+            <span>Green <strong>Pakistan</strong></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle"
+        aria-label="Toggle navigation">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about (2).html" class="nav-link">About</a>
+            <a href="program.html" class="nav-link">Programs</a>
+            <a href="gallery.html" class="nav-link active">Gallery</a>
+            <a href="contact.html" class="nav-link contact-btn">Contact Us</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- MARQUEE -->
+<marquee class="marquee" scrollamount="6">
+📸 Welcome to Green Pakistan Gallery!
+🌿 Explore Our Green Memories!
+🌳 Beautiful Nature, Beautiful Pakistan!
+🌱 Plantation Campaign Highlights!
+🇵🇰 Sarsabz Pakistan!
+🌍 Protect Nature!
+💚 Green Moments, Better Future!
+🌲 Let's Make Pakistan Green Together!
+</marquee>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">
+🌱 Our Planet, Our Responsibility — Let's make Pakistan greener, one tree at a time.
+</div>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">NATURE & INSPIRATION</span>
+
+            <h2>Discover the Beauty of Nature 🌿</h2>
+
+            <p>
+                Every forest, garden, and green space reminds us why
+                protecting our environment matters.
+                Together, let's create a greener Pakistan.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="pexels-daniel-eliashevsky-30667400-13444094.jpg"
+                alt="Green fields" loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="pexels-martijnadegeest-1230976.jpg"
+                alt="Sunrise nature" loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="pexels-shivaraj-s-197301-740129.jpg"
+                alt="Young green plants" loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="pexels-reinis-bruzitis-2153679369-36815935.jpg"
+                alt="Sunlight among trees" loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="pexels-magic-k-24827758-6729124.jpg"
+                alt="Green countryside" loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="pexels-bertellifotografia-8533871.jpg"
+                alt="Mountain landscape" loading="lazy">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="closeLightbox">&times;</button>
+    <img src="" id="lightboxImage" alt="Gallery preview">
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <p>
+            © <span id="year"></span>
+            <strong>Green Pakistan</strong>.
+            Made with 🌿 for a greener future.
+        </p>
+
+        <div class="social-icons">
+
+            <a href="#" aria-label="Facebook">
+                <i class="fa fa-facebook-official"></i>
+            </a>
+
+            <a href="https://whatsapp.com/channel/0029VbCnRP51SWsttNKJt40R"
+            target="_blank" aria-label="WhatsApp">
+                <i class="fa fa-whatsapp"></i>
+            </a>
+
+            <a href="#" aria-label="Instagram">
+                <i class="fa fa-instagram"></i>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=mJqhmKrLCU0"
+            target="_blank" aria-label="YouTube">
+                <i class="fa fa-youtube"></i>
+            </a>
+
+        </div>
+    </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// Current year
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+// Mobile menu
+const navToggle = document.getElementById("navToggle");
+const navLinks = document.getElementById("navLinks");
+
+navToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("open");
+
+    navToggle.textContent =
+    navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+// Close mobile menu after clicking a link
+document.querySelectorAll(".nav-link").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("open");
+        navToggle.textContent = "☰";
+    });
+});
+
+// Lightbox gallery
+const galleryImages = document.querySelectorAll(".gallery-item img");
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const closeLightbox = document.getElementById("closeLightbox");
+
+galleryImages.forEach(function(img) {
+    img.addEventListener("click", function() {
+        lightboxImage.src = img.src;
+        lightbox.classList.add("show");
+    });
+});
+
+// Close lightbox
+closeLightbox.addEventListener("click", function() {
+    lightbox.classList.remove("show");
+});
+
+// Close when clicking outside image
+lightbox.addEventListener("click", function(e) {
+    if (e.target === lightbox) {
+        lightbox.classList.remove("show");
+    }
+});
+
+// Close with Escape key
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        lightbox.classList.remove("show");
+    }
+});
+
+</script>
+
+</body>
+</html>
