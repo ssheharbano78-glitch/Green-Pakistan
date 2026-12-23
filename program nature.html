@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title><style>
+        
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green: #267747;
+      --dark-green: #174c2c;
+      --light-green: #eaf5ec;
+      --white: #ffffff;
+      --text: #25352b;
+      --muted: #68766c;
+      --bg: #f8faf7;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1150px, 92%); margin: auto; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid #e7eee7;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-inner {
+      width: min(1150px, 92%);
+      margin: auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--dark-green);
+      font-size: 21px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      background: var(--light-green);
+      border-radius: 12px;
+      font-size: 25px;
+    }
+
+    .brand strong { color: var(--green); }
+
+    .nav-links { display: flex; align-items: center; gap: 5px; }
+
+    .nav-link {
+      color: #425348;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--green);
+      background: var(--light-green);
+    }
+
+    .nav-link.contact-btn {
+      background: var(--green);
+      color: white;
+      padding: 11px 17px;
+    }
+
+    .nav-link.contact-btn:hover { background: var(--dark-green); }
+
+    .nav-toggle {
+      display: none;
+      border: none;
+      background: var(--light-green);
+      color: var(--dark-green);
+      font-size: 26px;
+      width: 43px;
+      height: 43px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    /* ANNOUNCEMENT BAR */
+    .announcement {
+      background: var(--dark-green);
+      color: white;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 13px;
+    }
+    .announcement span { color: #b8f0c7; font-weight: bold; }
+
+    
+
+        
+        .about-hero {
+            padding: 38px 0 39px;
+        }
+
+        .about-hero-card {
+            width: min(1250px, 94%);
+            margin: auto;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 12px 40px rgba(24, 67, 39, 0.10);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+        }
+
+        .about-hero-content { padding: 45px; }
+
+        .kicker {
+            display: inline-block;
+            background: var(--light-green);
+            color: var(--green);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .about-hero-content h1 {
+            color: #193c27;
+            font-size: clamp(30px, 4vw, 48px);
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .about-hero-content p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            max-width: 520px;
+        }
+
+.about-hero-side {
+    background: #dcebdd;
+    position: relative;
+    min-height: 369px;
+}
+
+.about-hero-side img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+        
+:root{--green:#267747;--dark:#174c2c;--light:#eaf5ec;--text:#25352b;--muted:#68766c;--bg:#f8faf7;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{text-decoration:none;color:inherit}
+.container{width:min(1150px,92%);margin:auto}
+.navbar{position:sticky;top:0;z-index:20;background:#ffffffef;border-bottom:1px solid #e7eee7;box-shadow:0 2px 12px #00000008}
+.nav-inner{width:min(1200px,94%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
+.brand{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:var(--dark);white-space:nowrap}
+.brand-icon{display:grid;place-items:center;width:42px;height:42px;background:var(--light);border-radius:12px;font-size:24px}
+.brand strong{color:var(--green)}
+.menu-button{display:none;border:0;border-radius:9px;padding:9px 12px;background:var(--light);font-size:23px;color:var(--dark)}
+.nav-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:650px}
+.nav-links a{font-size:13px;font-weight:700;padding:7px 9px;border-radius:7px;color:#425348}
+.nav-links a:hover,.nav-links a.active{background:var(--light);color:var(--green)}
+.announcement{background:var(--dark);color:#fff;text-align:center;padding:8px 12px;font-size:13px;font-weight:700}
+.hero{padding:48px 0}
+.hero-card{display:grid;grid-template-columns:1.1fr .9fr;align-items:stretch;overflow:hidden;border-radius:20px;background:linear-gradient(135deg,#eaf5ec,#c8e8d0);box-shadow:0 12px 35px #18432714}
+.hero-copy{padding:clamp(28px,5vw,58px)}
+.tag{display:inline-block;background:#fff;color:var(--green);padding:6px 12px;border-radius:30px;font-size:12px;font-weight:800;margin-bottom:17px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.12;color:#193c27;margin-bottom:18px}
+.hero-copy p{color:#53675a;max-width:570px;margin-bottom:24px}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:12px 19px;border-radius:8px;font-weight:700;margin:4px 7px 4px 0}
+.btn.alt{background:#fff;color:var(--dark);border:1px solid #d5e3d8}
+.hero-art{min-height:320px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#fff9 0 18%,transparent 19%),linear-gradient(145deg,#a8d8b2,#4c9a64);font-size:clamp(90px,15vw,180px)}
+.section{padding:55px 0}
+.section.white{background:#fff}
+.section-head{text-align:center;max-width:700px;margin:0 auto 32px}
+.section-head span{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h2{color:#193c27;font-size:clamp(26px,3vw,36px);line-height:1.2;margin:8px 0 12px}
+.section-head p,.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid #e6eee7;border-radius:14px;padding:24px;box-shadow:0 6px 22px #12391e08}
+.card .emoji{font-size:30px;margin-bottom:12px}
+.card h3{color:#24452e;margin-bottom:8px;font-size:18px}
+.card p{color:var(--muted);font-size:14px}
+.content-panel{background:#fff;border:1px solid #e6eee7;border-radius:15px;padding:clamp(22px,4vw,38px);max-width:900px;margin:auto}
+.content-panel p{margin:10px 0;color:var(--muted)}
+.content-panel  ul{padding-left:22px;color:var(--muted);margin:12px 0}
+.callout{background:var(--dark);color:#fff;text-align:center;padding:48px 20px}
+.callout h2{color:#fff}
+.callout p{max-width:650px;margin:0 auto 18px;color:#e3efe6}
+.callout .btn{background:#fff;color:var(--dark)}
+footer{background:#103821;color:#d6e8da;padding:28px 0;text-align:center;font-size:13px}
+footer strong{color:#fff}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:12px 0}
+.footer-links a{color:#d6e8da;text-decoration:underline}
+form{display:grid;gap:13px;margin-top:15px}
+label{font-weight:700;font-size:13px}
+input,textarea{width:100%;padding:12px;border:1px solid #cddbd0;border-radius:8px;font:inherit}
+textarea{min-height:120px;resize:vertical}
+button.submit{border:0;background:var(--green);color:#fff;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:1000px){.nav-inner{align-items:flex-start;padding:12px 0;flex-direction:column}.nav-links{justify-content:flex-start;max-width:none}.nav-links a{font-size:11px}}
+@media(max-width:700px){.nav-inner{flex-direction:row;align-items:center;flex-wrap:wrap}.menu-button{display:block}.nav-links{display:none;width:100%;max-height:60vh;overflow:auto;flex-direction:column;align-items:stretch;padding:8px 0}.nav-links.open{display:flex}.nav-links a{font-size:14px;padding:10px}.hero-card{grid-template-columns:1fr}.hero-art{min-height:210px;grid-row:1}.hero-copy{padding:28px 22px}.cards{grid-template-columns:1fr}.section{padding:42px 0}}
+
+/* Related-page cards */
+.related-pages .cards{grid-template-columns:repeat(3,minmax(0,1fr));}
+.related-pages .card{display:flex;flex-direction:column;align-items:flex-start;min-height:205px;}
+.related-pages .card p{margin-bottom:12px;}
+.related-pages .card .btn{margin-top:auto;font-size:13px;padding:9px 14px;}
+@media(max-width:700px){.related-pages .cards{grid-template-columns:1fr 1fr;}}
+@media(max-width:460px){.related-pages .cards{grid-template-columns:1fr;}}
+    </style>
+
+
+    
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">🌿</span>
+        <span>Green <strong>Pakistan</strong></span>
+      </a>
+
+      
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="about (2).html" class="nav-link">About</a>
+        <a href="program.html" class="nav-link">Programs</a>
+        <a href="gallery.html" class="nav-link ">Gallery</a>
+        <a href="contact.html" class="nav-link contact-btn">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+  <div class="announcement">
+    🌱 <span>Our Planet, Our Responsibility</span>
+    — Let's make Pakistan greener, one tree at a time.
+  </div>
+
+
+
+<marquee direction="right" scrollamount="6" style="background-color: green; color: white; padding: 12px; font-size: 20px; font-weight: bold;">
+     🌿 Green Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌱  🌿 A Movement for a Greener Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; — Let's make Pakistan greener, one tree at a time.
+     &nbsp;&nbsp;&nbsp; 🌳 Pakistan Ko Hara Bhara Banao! 
+    🌿 Green Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌱  🌿 A Movement for a Greener Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; — Let's make Pakistan greener, one tree at a time.
+     &nbsp;&nbsp;&nbsp;🌳 Pakistan Ko Hara Bhara Banao! 
+    🌿 Green Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌱  🌿 A Movement for a Greener Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; — Let's make Pakistan greener, one tree at a time.
+    &nbsp;&nbsp;&nbsp; 🌳 Pakistan Ko Hara Bhara Banao! 
+    🌿 Green Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌱 🌿 A Movement for a Greener Pakistan  🇵🇰 &nbsp;&nbsp;&nbsp; — Let's make Pakistan greener, one tree at a time.
+    &nbsp;&nbsp;&nbsp; 🌳 Pakistan Ko Hara Bhara Banao! 
+    🌿 Green Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌱  🌿 A Movement for a Greener Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp;v 🌳 Pakistan Ko Hara Bhara Banao! </marquee>
+  
+
+  
+    <section class="about-hero">
+        <div class="about-hero-card">
+            <div class="about-hero-content">
+                <span class="kicker">🌹Protect Nature, Preserve Life </span>
+                
+                
+                <h1>
+                    Small Action, Big Change🌺🦋</h1>
+          <p>
+he serenity of nature calms our hearts. The stillness and movement in nature both
+ have a hypnotizing effect. The unfolding creativity of nature is an art. It is alluring to experience solitude with nature.
+                </p><a class="btn" href="program.html">Explore Programs</a>
+          <a class="btn alt" href="contact.html">Contact Us</a>
+        
+            </div>
+
+            <div class="about-hero-side">
+                <img
+                    src="pexels-tkirkgoz-14643380.jpg"
+                    
+                    loading="lazy">
+            </div>
+        </div>
+    </section><section class="section">
+  <div class="section-head">
+    <span>Our mission</span>
+    <h2>Make Pakistan greener, together 🌱</h2>
+    <p>Protecting nature starts with us—small daily habits and teamwork can save our forests, wildlife, and natural beauty. 🌿</p>
+  </div>
+  <div class="content-panel">
+    <h2>What You Can Do</h2>
+    <p>Connect with nature and take simple steps to protect Pakistan’s ecosystems and green spaces. 🌳</p>
+    <ul>
+      <li>Explore and learn about local wildlife, trees, and natural habitats. 🦋</li>
+      <li>Inspire friends, family, and classmates to care for the outdoors. 🌍</li>
+      <li>Join tree-planting drives, clean-ups, and nature conservation events. 🌻</li>
+    </ul>
+    <p>Nature thrives when we care for it. Step outside, stay consistent, and help keep Pakistan wild and green. 🇵🇰✨</p>
+  </div>
+</section>
+
+
+    
+
+    <section class="section white">
+      <div class="container">
+        <div class="section-head"><span>Explore more</span><h2>Discover Green Pakistan</h2><p>Use these links to visit other sections of the project.</p></div>
+        <div class="cards">
+          <article class="card"><div class="emoji">🌳</div><h3>Plant More Trees</h3><p>Support tree plantation and care for green spaces.</p
+            ><a class="btn" href="plant.html">Learn More</a></article>
+          <article class="card"><div class="emoji">💧</div><h3>Save Water</h3><p>Use water wisely and avoid unnecessary waste.</p>
+            <a class="btn" href="water.html">Learn More</a></article>
+          <article class="card"><div class="emoji">🤝</div><h3>Take Action</h3><p>Join local activities and inspire your community.</p>
+            <a class="btn" href="pro nat.html">Learn More</a></article>
+        </div>
+      </div>
+    </section>
+    <section class="callout"><h2>Be Part of the Change</h2><p>One person can inspire a family, a family can inspire a community, and communities can help build a greener Pakistan.</p>
+        <a class="btn" href="volunteer.html">Become a Volunteer</a></section>
+  </main>
+
+
+<marquee direction="right" scrollamount="6" style="background-color: rgb(211, 222, 211); color: rgb(66, 165, 50); padding: 12px; font-size: 20px; font-weight: bold;">
+     🌿 Green Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌱 Sarsabz Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌳 Pakistan Ko Hara Bhara Banao! 
+    🌿 Green Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌱 Sarsabz Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌳 Pakistan Ko Hara Bhara Banao! 
+    🌿 Green Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌱 Sarsabz Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌳 Pakistan Ko Hara Bhara Banao! 
+    🌿 Green Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌱 Sarsabz Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌳 Pakistan Ko Hara Bhara Banao! 
+    🌿 Green Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌱 Sarsabz Pakistan 🇵🇰 &nbsp;&nbsp;&nbsp; 🌳 Pakistan Ko Hara Bhara Banao! </marquee>
+  
+  <footer><div class="container"><strong>Green Pakistan 🇵🇰</strong><p>A Greener Tomorrow Starts Today.</p>
+    <p>© 2026 Green Pakistan Student Project</p>
+    </div></footer>
+      <script src="script.js"></script></body></html>
